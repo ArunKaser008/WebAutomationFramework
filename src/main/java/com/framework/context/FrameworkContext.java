@@ -4,7 +4,6 @@ import com.framework.config.ConfigManager;
 import com.framework.config.Environment;
 import com.framework.config.FrameworkConfig;
 
-
 public final class FrameworkContext {
 
     private static final ConfigManager CONFIG_MANAGER = ConfigManager.getInstance();
@@ -17,11 +16,15 @@ public final class FrameworkContext {
         return CONFIG_MANAGER.getConfig();
     }
 
+    public static Environment environment() {
+        return CONFIG_MANAGER.getEnvironment();
+    }
+
     public static ConfigManager configManager() {
         return CONFIG_MANAGER;
     }
 
-    public static Environment environment() {
-        return CONFIG_MANAGER.getEnvironment();
+    public static void reload() {
+        CONFIG_MANAGER.reload();
     }
 }

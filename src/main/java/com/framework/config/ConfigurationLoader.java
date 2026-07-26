@@ -1,7 +1,10 @@
 package com.framework.config;
 
+
 import org.aeonbits.owner.ConfigFactory;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.Properties;
 
 public final class ConfigurationLoader {
@@ -13,9 +16,11 @@ public final class ConfigurationLoader {
     public static FrameworkConfig load(Environment environment) {
 
         try {
+
             Properties properties = new Properties();
 
-            properties.setProperty("environment", environment.getValue());
+            load(properties, "application.properties");
+            load(properties, environment.getValue() + ".properties");
 
             return ConfigFactory.create(
                     FrameworkConfig.class,
@@ -24,18 +29,31 @@ public final class ConfigurationLoader {
             );
 
         } catch (Exception ex) {
+
             throw new ConfigurationException(
-                    "Unable to load configuration for environment : "
+                    "Failed to load configuration for environment: "
                             + environment.getValue(),
                     ex
             );
         }
     }
 
-    public static FrameworkConfig load(String environmentName) {
+    private static void load(Properties properties, String fileName)
+            throws IOException {
 
-        Environment environment = Environment.from(environmentName);
+        try (InputStream inputStream =
+                     ConfigurationLoader.class.getClassLoader()
+                             .getResourceAsStream(fileName)) {
 
-        return load(environment);
+            if (inputStream == null) {
+                throw new ConfigurationException(
+                        "Configuration file not found : " + fileName);
+            }
+
+            Properties temp = new Properties();
+            temp.load(inputStream);
+
+            properties.putAll(temp);
+        }
     }
 }

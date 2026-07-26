@@ -2,17 +2,6 @@ package com.framework.config;
 
 import org.aeonbits.owner.Config;
 
-/**
- * Framework configuration contract.
- *
- * This interface maps configuration keys from the property files
- * to strongly typed Java methods using the Owner library.
- */
-@Config.LoadPolicy(Config.LoadType.MERGE)
-@Config.Sources({
-        "classpath:application.properties",
-        "classpath:${environment}.properties"
-})
 public interface FrameworkConfig extends Config {
 
     /*---------------------------------------------------------
@@ -90,7 +79,7 @@ public interface FrameworkConfig extends Config {
     int scriptTimeout();
 
     /*---------------------------------------------------------
-     * Screenshot & Reports
+     * Reports
      *---------------------------------------------------------*/
 
     @Key("screenshot.on.failure")
@@ -118,25 +107,17 @@ public interface FrameworkConfig extends Config {
     int retryCount();
 
     /*---------------------------------------------------------
-     * Grid
+     * Remote Execution
      *---------------------------------------------------------*/
 
     @Key("grid.url")
     String gridUrl();
-
-    /*---------------------------------------------------------
-     * BrowserStack
-     *---------------------------------------------------------*/
 
     @Key("browserstack.username")
     String browserStackUsername();
 
     @Key("browserstack.accesskey")
     String browserStackAccessKey();
-
-    /*---------------------------------------------------------
-     * LambdaTest
-     *---------------------------------------------------------*/
 
     @Key("lambdatest.username")
     String lambdaTestUsername();
@@ -145,7 +126,7 @@ public interface FrameworkConfig extends Config {
     String lambdaTestAccessKey();
 
     /*---------------------------------------------------------
-     * Environment Specific
+     * Application
      *---------------------------------------------------------*/
 
     @Key("base.url")

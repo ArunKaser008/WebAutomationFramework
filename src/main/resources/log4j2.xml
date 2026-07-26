@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Configuration status="WARN" monitorInterval="30">
+
+    <Properties>
+
+        <Property name="LOG_DIR">logs</Property>
+
+        <Property name="LOG_FILE">automation</Property>
+
+        <Property name="PATTERN">
+            %d{yyyy-MM-dd HH:mm:ss.SSS}
+            [%t]
+            %-5level
+            %c{1.}
+            - %msg%n
+        </Property>
+
+    </Properties>
+
+    <Appenders>
+
+        <!-- Console -->
+
+        <Console name="ConsoleAppender"
+                 target="SYSTEM_OUT">
+
+            <PatternLayout pattern="${PATTERN}"/>
+
+        </Console>
+
+        <!-- Rolling File -->
+
+        <RollingFile
+                name="RollingFileAppender"
+                fileName="${LOG_DIR}/${LOG_FILE}.log"
+                filePattern="${LOG_DIR}/archive/${LOG_FILE}-%d{yyyy-MM-dd}-%i.log.gz">
+
+            <PatternLayout pattern="${PATTERN}"/>
+
+            <Policies>
+
+                <TimeBasedTriggeringPolicy interval="1"/>
+
+                <SizeBasedTriggeringPolicy size="20 MB"/>
+
+            </Policies>
+
+            <DefaultRolloverStrategy max="30"/>
+
+        </RollingFile>
+
+    </Appenders>
+
+    <Loggers>
+
+        <!-- Framework Logger -->
+
+        <Logger name="FrameworkLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- Driver Logger -->
+
+        <Logger name="DriverLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- Test Logger -->
+
+        <Logger name="TestLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- Page Logger -->
+
+        <Logger name="PageLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- API Logger -->
+
+        <Logger name="ApiLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- Database Logger -->
+
+        <Logger name="DatabaseLogger"
+                level="info"
+                additivity="false">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Logger>
+
+        <!-- Root Logger -->
+
+        <Root level="info">
+
+            <AppenderRef ref="ConsoleAppender"/>
+            <AppenderRef ref="RollingFileAppender"/>
+
+        </Root>
+
+    </Loggers>
+
+</Configuration>
