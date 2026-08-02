@@ -1,10 +1,12 @@
 package com.framework.driver;
 
 import com.framework.factory.DriverFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.openqa.selenium.WebDriver;
 
 import java.time.Duration;
 
+@Slf4j
 public final class DriverManager {
 
     private static final ThreadLocal<WebDriver> DRIVER = new ThreadLocal<>();
@@ -103,7 +105,10 @@ public final class DriverManager {
      * Quits browser and removes ThreadLocal reference.
      */
     public static void quitDriver() {
-
+        log.info(
+                "Driver Quit : "
+                        + Thread.currentThread().threadId()
+        );
         WebDriver driver = DRIVER.get();
 
         if (driver != null) {

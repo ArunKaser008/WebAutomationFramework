@@ -51,11 +51,11 @@ public interface FrameworkConfig extends Config {
     String executionType();
 
     @Key("parallel.enabled")
-    @DefaultValue("false")
+    @DefaultValue("true")
     boolean parallelExecution();
 
     @Key("thread.count")
-    @DefaultValue("1")
+    @DefaultValue("3")
     int threadCount();
 
     /*---------------------------------------------------------

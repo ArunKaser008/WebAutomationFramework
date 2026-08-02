@@ -17,7 +17,11 @@ public class Hooks {
     public void beforeScenario(Scenario scenario) {
 
         log.info("====================================================");
-        log.info("Starting Scenario : {}", scenario.getName());
+        log.info(  "Starting Scenario : "
+                + scenario.getName()
+                + " "
+                + com.framework.utils.ThreadInfo.info());
+
 
         DriverManager.initDriver();
 
@@ -41,7 +45,10 @@ public class Hooks {
         DriverManager.quitDriver();
 
         log.info("Browser Closed");
-        log.info("Finished Scenario : {}", scenario.getName());
+        log.info( "Finished Scenario : "
+                + scenario.getName()
+                + " "
+                + com.framework.utils.ThreadInfo.info());
         log.info("====================================================");
     }
 }

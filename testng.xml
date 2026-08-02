@@ -1,12 +1,21 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-<suite name="Automation Suite">
+<suite name="Enterprise Automation Suite"
+       parallel="methods"
+       thread-count="3">
 
-    <test name="Driver Validation">
+    <listeners>
+
+        <listener class-name="com.framework.listener.ParallelExecutionListener"/>
+        <listener class-name="com.framework.rerun.RerunListener"/>
+
+    </listeners>
+
+    <test name="Regression">
 
         <classes>
 
-            <class name="DriverTest"/>
+            <class name="com.framework.runner.TestRunner"/>
 
         </classes>
 
